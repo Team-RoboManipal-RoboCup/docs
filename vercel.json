@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "python3 -m venv .venv && .venv/bin/pip install --upgrade pip && .venv/bin/pip install -r source/requirements.txt",
-  "buildCommand": ".venv/bin/sphinx-build -b html source build/html",
+  "buildCommand": "LC_ALL=C.UTF-8 LANG=C.UTF-8 PYTHONUTF8=1 .venv/bin/sphinx-build -b html source build/html",
   "outputDirectory": "build/html"
 }
