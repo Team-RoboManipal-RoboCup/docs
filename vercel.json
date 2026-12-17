@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "python3 -m venv .venv && .venv/bin/pip install --upgrade pip && .venv/bin/pip install -r source/requirements.txt",
+  "buildCommand": ".venv/bin/sphinx-build -b html source build/html",
+  "outputDirectory": "build/html"
+}

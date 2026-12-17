@@ -1,5 +1,6 @@
 sphinx
 myst-parser
-sphinx-rtd-theme
+pydata-sphinx-theme
 sphinx-design
 sphinxcontrib-mermaid
+sphinx-copybutton

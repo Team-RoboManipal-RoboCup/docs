@@ -1,62 +1,280 @@
 /* ==========================================================================
-   RoboManipal SML Documentation — Custom RTD Theme Styles
+   RoboManipal SML 2026 (KARMA) — PyData Sphinx Theme Customizations
    ========================================================================== */
 
-/* 1. Eliminate the awkward blank gray space on wide screens */
-.wy-nav-content-wrap {
-    background: #ffffff !important;
+@font-face {
+    font-family: "Coalition";
+    src: url("fonts/Coalition_v2.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
 }
 
-.wy-nav-content {
-    max-width: 1250px !important;
-    background: #ffffff !important;
-    padding: 1.5rem 2.5rem !important;
+/* 1. Brand Accent Tokens (KARMA Teal & Charcoal) */
+html[data-theme="light"] {
+    --pst-color-primary: #008b99;
+    --pst-color-secondary: #0f766e;
+    --pst-color-inline-code: #0f4c5c;
+    --karma-hero-bg: linear-gradient(135deg, #f8fafc 0%, #ecfeff 100%);
+    --karma-card-bg: #ffffff;
+    --karma-badge-bg: #e6f7f9;
+    --karma-badge-fg: #0b5d66;
+    --karma-badge-border: #b8e6ec;
 }
 
-/* 2. Responsive Card Enhancements (sphinx-design) */
+html[data-theme="dark"] {
+    --pst-color-primary: #22d3ee;
+    --pst-color-secondary: #2dd4bf;
+    --pst-color-inline-code: #67e8f9;
+    --karma-hero-bg: linear-gradient(135deg, #0f172a 0%, #0b242b 100%);
+    --karma-card-bg: var(--pst-color-surface);
+    --karma-badge-bg: rgba(34, 211, 238, 0.12);
+    --karma-badge-fg: #67e8f9;
+    --karma-badge-border: rgba(34, 211, 238, 0.3);
+}
+
+/* 2. Header Brand: Logo + ROBOMANIPAL in Coalition Font */
+.navbar-brand.logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.65rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+.navbar-brand.logo .logo__image {
+    height: 36px !important;
+    width: 36px !important;
+    object-fit: contain;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+html[data-theme="dark"] .navbar-brand.logo .logo__image {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 2px;
+}
+
+.navbar-brand.logo:hover .logo__image {
+    transform: rotate(-6deg) scale(1.04);
+}
+
+.navbar-brand.logo .logo__title {
+    font-family: "Coalition", "Inter", system-ui, sans-serif !important;
+    font-size: 1.2rem !important;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    margin: 0 !important;
+    color: var(--pst-color-text-base) !important;
+}
+
+/* 3. Home Hero & SML Showcase Blocks */
+.karma-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 2rem;
+    align-items: center;
+    padding: 2rem;
+    margin: 0.5rem 0 2rem 0;
+    border-radius: 14px;
+    background: var(--karma-hero-bg);
+    border: 1px solid var(--pst-color-border);
+}
+
+.karma-hero-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: var(--karma-badge-bg);
+    color: var(--karma-badge-fg);
+    border: 1px solid var(--karma-badge-border);
+    margin-bottom: 0.75rem;
+}
+
+.karma-hero-title {
+    font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.12;
+    margin: 0 0 0.75rem 0;
+    color: var(--pst-color-text-base);
+}
+
+.karma-hero-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--pst-color-text-muted);
+    margin: 0 0 1.25rem 0;
+}
+
+.karma-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.karma-stat-pill {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.32rem 0.7rem;
+    border-radius: 8px;
+    background: var(--karma-card-bg);
+    border: 1px solid var(--pst-color-border);
+    color: var(--pst-color-text-base);
+}
+
+.karma-hero-media img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+    display: block;
+    object-fit: cover;
+}
+
+@media (max-width: 960px) {
+    .karma-hero {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+        gap: 1.25rem;
+    }
+
+    .karma-hero-media {
+        order: -1;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand.logo {
+        gap: 0.45rem;
+    }
+
+    .navbar-brand.logo .logo__image {
+        height: 28px !important;
+        width: 28px !important;
+    }
+
+    .navbar-brand.logo .logo__title {
+        font-size: 0.92rem !important;
+        letter-spacing: 0.03em;
+    }
+}
+
+/* SML Competition Showcase Banner */
+.sml-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    background: var(--karma-card-bg);
+    border: 1px solid var(--pst-color-border);
+}
+
+.sml-showcase-media img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--pst-color-border);
+    display: block;
+}
+
+.sml-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.sml-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    text-decoration: none !important;
+    background: var(--karma-badge-bg);
+    color: var(--karma-badge-fg) !important;
+    border: 1px solid var(--karma-badge-border);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.sml-link-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--pst-color-primary);
+}
+
+@media (max-width: 860px) {
+    .sml-showcase {
+        grid-template-columns: 1fr;
+        padding: 1.15rem;
+    }
+}
+
+/* 4. Sphinx-Design Cards (Light + Dark Friendly) */
 .sd-card {
-    border-radius: 8px !important;
-    border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    background: #ffffff !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--pst-color-border) !important;
+    background: var(--karma-card-bg) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 
 .sd-card:hover {
-    border-color: #2980b9 !important;
-    box-shadow: 0 8px 20px -4px rgba(41, 128, 185, 0.15) !important;
+    border-color: var(--pst-color-primary) !important;
+    box-shadow: 0 10px 24px -6px rgba(0, 139, 153, 0.22) !important;
     transform: translateY(-3px) !important;
 }
 
 .sd-card-title {
-    font-size: 1.25rem !important;
+    font-size: 1.18rem !important;
     font-weight: 700 !important;
-    color: #2c3e50 !important;
+    color: var(--pst-color-text-base) !important;
     margin-bottom: 0.35rem !important;
 }
 
 .sd-card-header {
-    border-bottom: 1px solid #f1f5f9 !important;
-    background: #f8fafc !important;
+    border-bottom: 1px solid var(--pst-color-border) !important;
     font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
-/* 3. Inline Badges / Tags */
 .sd-badge {
-    font-size: 0.75rem !important;
+    font-size: 0.74rem !important;
     font-weight: 600 !important;
-    padding: 3px 8px !important;
+    padding: 0.22rem 0.55rem !important;
     border-radius: 6px !important;
-    margin-right: 4px !important;
-    margin-bottom: 4px !important;
-    display: inline-block !important;
-    letter-spacing: 0.02em !important;
+    margin-right: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
 }
 
-/* 4. Mermaid Diagram Styling */
+/* 5. Clean Inline Code (Neutral Pill Instead of Red Box) */
+code.literal,
+.rst-content code.literal {
+    background-color: var(--pst-color-surface) !important;
+    border: 1px solid var(--pst-color-border) !important;
+    border-radius: 4px !important;
+    padding: 0.1em 0.35em !important;
+    font-size: 0.88em !important;
+    color: var(--pst-color-inline-code) !important;
+}
+
+/* 6. Mermaid Diagrams — Readable Card Container in Both Light & Dark Modes */
 .mermaid {
     text-align: center;
     margin: 1.5rem 0;
+    padding: 1rem;
+    background: #ffffff;
+    border: 1px solid var(--pst-color-border);
+    border-radius: 10px;
     overflow-x: auto;
 }
 
@@ -65,14 +283,34 @@
     height: auto !important;
 }
 
-/* 5. Clean Admonitions */
-.admonition {
-    border-radius: 6px !important;
-    border-left-width: 4px !important;
+/* 7. Clean Video & Figure Containers */
+.karma-video-wrap {
+    text-align: center;
+    margin: 1.5rem 0;
 }
 
-/* 6. Typography & Tables */
-.wy-table-responsive table td,
-.wy-table-responsive table th {
-    white-space: normal !important;
+.karma-video-wrap video {
+    max-width: 100%;
+    width: 760px;
+    border-radius: 10px;
+    border: 1px solid var(--pst-color-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.karma-video-caption {
+    font-size: 0.9rem;
+    color: var(--pst-color-text-muted);
+    margin-top: 0.55rem;
+    font-style: italic;
+}
+
+/* 8. Sidebar Section Headings */
+.bd-sidebar .nav-caption,
+.bd-sidebar p.caption {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pst-color-primary);
+    margin-top: 1rem;
 }

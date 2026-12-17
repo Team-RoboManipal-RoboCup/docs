@@ -4,6 +4,15 @@ The autonomous navigation stack provides closed-loop localization, global and lo
 
 The robot combines a 4-wheel independent Mecanum drive with a 3-wheel sprung dead-wheel tracking system and a 2D LiDAR. Coarse navigation across the arena is driven by Nav2 and SLAM Toolbox, while precision docking at assembly shelves is executed via real-time laser line extraction.
 
+```{toctree}
+:maxdepth: 1
+:hidden:
+
+odometry
+slam_localization
+shelf_alignment
+```
+
 ---
 
 ## Demonstration: Autonomous Navigation & SLAM
@@ -11,12 +20,12 @@ The robot combines a 4-wheel independent Mecanum drive with a 3-wheel sprung dea
 The video below demonstrates the autonomous mobile base executing real-time SLAM mapping and closed-loop Nav2 trajectory following across the competition arena.
 
 ```{raw} html
-<div style="text-align: center; margin: 1.5rem 0;">
-  <video controls autoplay loop muted style="max-width: 100%; width: 720px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+<div class="karma-video-wrap">
+  <video controls autoplay loop muted playsinline>
     <source src="../../_static/Nav2AndSlam.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
-  <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem; font-style: italic;">
+  <p class="karma-video-caption">
     Figure: Nav2 trajectory execution and SLAM mapping in action (4x speed).
   </p>
 </div>
@@ -51,7 +60,7 @@ flowchart TD
         AMCL -->|map to odom| TF
     end
 
-    subgraph Motion_Plan ["Nav2 Autonomous Navigation"]
+    subgraph Motion_Plan ["Nav2 Planning & Control"]
         MAP --> SMAC["SmacPlanner2D Global Planner"]
         LIDAR --> COST["Global and Local Costmaps"]
         SMAC --> MPPI["MPPI Controller FollowPath"]
@@ -101,14 +110,3 @@ Sub-centimeter pose correction at workstation shelves via split-and-merge line s
 :::
 
 ::::
-
----
-
-```{toctree}
-:maxdepth: 1
-:hidden:
-
-odometry
-slam_localization
-shelf_alignment
-```

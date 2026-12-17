@@ -6,35 +6,32 @@
 # -- Path setup --------------------------------------------------------------
 import os
 import sys
-# Add project root to the Python path (so autodoc works later if needed)
+
 sys.path.insert(0, os.path.abspath('..'))
 
 # -- Project information -----------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
-
-project = 'RoboManipal - RoboCup SML 2026'
-copyright = '2025-2026, RoboManipal'
+project = 'RoboManipal — KARMA (RoboCup SML 2026)'
+copyright = '2025-2026, Team RoboManipal'
 author = 'Team RoboManipal'
-release = '0.1'
+release = '2026'
 
 # -- General configuration ---------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
-
 extensions = [
     'myst_parser',
     'sphinx_design',
     'sphinxcontrib.mermaid',
+    'sphinx_copybutton',
 ]
 
 myst_enable_extensions = [
-    "colon_fence",
-    "dollarmath",
-    "amsmath",
-    "deflist",
-    "fieldlist",
-    "html_admonition",
-    "html_image",
-    "substitution",
+    'colon_fence',
+    'dollarmath',
+    'amsmath',
+    'deflist',
+    'fieldlist',
+    'html_admonition',
+    'html_image',
+    'substitution',
 ]
 
 myst_heading_anchors = 3
@@ -48,9 +45,56 @@ templates_path = ['_templates']
 exclude_patterns = []
 
 # -- Options for HTML output -------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
+html_theme = 'pydata_sphinx_theme'
+html_title = 'RoboManipal — KARMA | RoboCup SML 2026'
+html_favicon = '_static/logo.png'
+html_show_sourcelink = False
 
-html_theme = 'sphinx_rtd_theme'
+html_context = {
+    'default_mode': 'light',
+}
+
+html_sidebars = {
+    'index': [],
+}
+
+html_theme_options = {
+    'logo': {
+        'image_light': '_static/logo.png',
+        'image_dark': '_static/logo.png',
+        'text': 'ROBOMANIPAL',
+        'alt_text': 'RoboManipal — Home',
+    },
+    'navbar_align': 'left',
+    'header_links_before_dropdown': 6,
+    'navbar_start': ['navbar-logo'],
+    'navbar_center': ['navbar-nav'],
+    'navbar_persistent': ['search-button-field'],
+    'navbar_end': ['theme-switcher', 'navbar-icon-links'],
+    'secondary_sidebar_items': ['page-toc'],
+    'show_nav_level': 2,
+    'navigation_depth': 3,
+    'collapse_navigation': False,
+    'show_toc_level': 2,
+    'show_prev_next': True,
+    'back_to_top_button': True,
+    'search_bar_text': 'Search KARMA docs...',
+    'icon_links': [
+        {
+            'name': 'GitHub Repository',
+            'url': 'https://github.com/Team-RoboManipal-RoboCup/docs',
+            'icon': 'fa-brands fa-github',
+            'type': 'fontawesome',
+        },
+        {
+            'name': 'RoboCup SML',
+            'url': 'https://github.com/robocup-sml',
+            'icon': 'fa-solid fa-robot',
+            'type': 'fontawesome',
+        },
+    ],
+}
+
 html_static_path = ['_static']
 html_css_files = [
     'custom.css',

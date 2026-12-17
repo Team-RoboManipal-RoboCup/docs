@@ -1,0 +1,8 @@
+build/
+_build/
+.doctrees/
+.venv/
+venv/
+__pycache__/
+documenting_assets/
+.git/
