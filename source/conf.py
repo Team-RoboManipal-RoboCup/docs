@@ -47,6 +47,7 @@ exclude_patterns = []
 # -- Options for HTML output -------------------------------------------------
 html_theme = 'pydata_sphinx_theme'
 html_title = 'RoboManipal — KARMA | RoboCup SML 2026'
+html_baseurl = 'https://docs.robomanipal.com/'
 html_favicon = '_static/logo.png'
 html_show_sourcelink = False
 
@@ -63,7 +64,8 @@ html_theme_options = {
         'image_light': '_static/logo.png',
         'image_dark': '_static/logo.png',
         'text': 'ROBOMANIPAL',
-        'alt_text': 'RoboManipal — Home',
+        'link': 'https://robomanipal.com',
+        'alt_text': 'RoboManipal Main Website',
     },
     'navbar_align': 'left',
     'header_links_before_dropdown': 6,

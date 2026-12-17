@@ -18,8 +18,6 @@ Operating above the navigation and manipulation layers, the global task planner 
 **Unified Planning & Order Executor**
 
 Consumes `sml_messages/Task` orders from the referee server, synthesizes grounded `PlannedTask` sequences via `pyperplan` / `fast-downward`, and coordinates Nav2 + MoveIt 2 + Perception.
-
-{bdg-primary}`Unified Planning` {bdg-primary}`PDDL` {bdg-secondary}`ROS 2 Humble`
 :::
 
 :::{grid-item-card} Supported SML Order Workflows

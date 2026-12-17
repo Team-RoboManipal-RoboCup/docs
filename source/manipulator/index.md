@@ -26,8 +26,6 @@ Full CAD assembly view of the 5-DOF robotic manipulator arm.
 **20:1 Custom In-House Reduction**
 
 Compact integrated cycloidal reducer geometry engineered for zero-backlash shoulder and elbow pitch torque.
-
-{bdg-info}`20:1 Ratio` {bdg-secondary}`Mechanical`
 :::
 
 :::{grid-item-card} Carbon Fiber Links
@@ -37,8 +35,6 @@ Compact integrated cycloidal reducer geometry engineered for zero-backlash shoul
 **Composite Structural Tubes**
 
 Lightweight carbon-fiber sandwich structure replacing legacy aluminium links for maximum bending stiffness.
-
-{bdg-info}`Composites` {bdg-secondary}`Lightweight`
 :::
 
 :::{grid-item-card} Joint Braking Mechanism
@@ -48,8 +44,6 @@ Lightweight carbon-fiber sandwich structure replacing legacy aluminium links for
 **0 W Failsafe Solenoid Lock**
 
 Push-pull solenoid pin-slot brake sustaining 3–4 Nm holding torque without continuous power draw.
-
-{bdg-info}`Failsafe` {bdg-secondary}`3–4 Nm`
 :::
 
 :::{grid-item-card} Gripper Mechanism
@@ -59,8 +53,6 @@ Push-pull solenoid pin-slot brake sustaining 3–4 Nm holding torque without con
 **Rack-and-Pinion Conformal Gripper**
 
 Parallel jaw end-effector lined with compliant TPU fingers for secure grasp geometry across competition bricks.
-
-{bdg-info}`End-Effector` {bdg-secondary}`TPU Jaws`
 :::
 
 ::::
@@ -79,8 +71,6 @@ Parallel jaw end-effector lined with compliant TPU fingers for secure grasp geom
 **Distributed Per-Joint Node (`ENCODER_USB`)**
 
 Custom KiCad controller PCB handling per-joint encoder acquisition, USB communication, and actuation interface.
-
-{bdg-warning}`KiCad PCB` {bdg-secondary}`Distributed`
 :::
 
 :::{grid-item-card} Joint Actuators & Motor Drivers
@@ -90,8 +80,6 @@ Custom KiCad controller PCB handling per-joint encoder acquisition, USB communic
 **BLDC, Steppers & Dynamixel Servos**
 
 Turbro D3548 EVO BLDC shoulder/base motors paired with Dynamixel AX-18A / AX-12A wrist actuators and driver stages.
-
-{bdg-warning}`Actuation` {bdg-secondary}`BLDC & Dynamixel`
 :::
 
 ::::
@@ -110,8 +98,6 @@ Turbro D3548 EVO BLDC shoulder/base motors paired with Dynamixel AX-18A / AX-12A
 **PoE & Recursive Newton-Euler**
 
 URDF-driven Product of Exponentials kinematics, rigid-body lumping, and worst-case dynamic torque optimization.
-
-{bdg-primary}`Math & Solver` {bdg-secondary}`PoE / RNE`
 :::
 
 :::{grid-item-card} Motion Planning (MoveIt 2)
@@ -121,8 +107,6 @@ URDF-driven Product of Exponentials kinematics, rigid-body lumping, and worst-ca
 **5-DOF Arm + Base Integration**
 
 MoveIt 2 planning pipeline, dynamic Gazebo station relay, and collision-aware pick-and-place trajectory generation.
-
-{bdg-primary}`ROS 2` {bdg-secondary}`MoveIt 2`
 :::
 
 :::{grid-item-card} Workbench Arm (AgileX Piper)
@@ -132,8 +116,6 @@ MoveIt 2 planning pipeline, dynamic Gazebo station relay, and collision-aware pi
 **6-DOF Station Assembly Arm**
 
 Stationary AgileX Piper arm performing precision toy assembly and disassembly tasks on the SML workbench.
-
-{bdg-primary}`6-DOF Station` {bdg-secondary}`Pick & Place`
 :::
 
 ::::

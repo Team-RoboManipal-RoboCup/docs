@@ -1,33 +1,21 @@
 # KARMA — RoboCup SML 2026
 
 ```{raw} html
-<div class="karma-hero">
-  <div>
-    <span class="karma-hero-kicker">Team RoboManipal · RoboCup Industrial</span>
-    <div class="karma-hero-title">Autonomous Mobile Manipulation Platform</div>
-    <p class="karma-hero-subtitle">
-      Engineering showcase and technical documentation for <strong>KARMA</strong>, Team RoboManipal's
-      autonomous mobile manipulator built for the <strong>RoboCup Smart Manufacturing League (SML) 2026</strong>.
-      Covering chassis mechanics, custom cycloidal actuation, embedded firmware, 3D perception, and automated task planning.
-    </p>
-    <div class="karma-hero-stats">
-      <span class="karma-stat-pill">4-Wheel Mecanum Base</span>
-      <span class="karma-stat-pill">5-DOF Carbon Fiber Arm</span>
-      <span class="karma-stat-pill">Jetson AGX Orin · ROS 2 Humble</span>
-      <span class="karma-stat-pill">Dual STM32F411 · FreeRTOS</span>
-    </div>
-  </div>
-  <div class="karma-hero-media">
-    <img src="_static/karma_hero.png" alt="KARMA autonomous mobile manipulator built by Team RoboManipal" />
-  </div>
-</div>
+<p class="karma-intro-lead">
+  Technical documentation for <strong>KARMA</strong>, Team RoboManipal's autonomous mobile manipulation platform
+  engineered for the <strong>RoboCup Smart Manufacturing League (SML) 2026</strong>.
+</p>
+<figure class="karma-showcase-figure">
+  <img src="_static/karma_hero.png" alt="KARMA autonomous mobile manipulator built by Team RoboManipal" />
+  <figcaption class="karma-figure-caption">
+    KARMA: 4-wheel Mecanum chassis, 5-DOF carbon-fiber manipulator arm, and overhead RGB-D camera mast.
+  </figcaption>
+</figure>
 ```
 
 ---
 
 ## Core Subsystems
-
-Explore KARMA's four functional engineering subsystems:
 
 ::::{grid} 1 1 2 2
 :gutter: 3
@@ -36,44 +24,28 @@ Explore KARMA's four functional engineering subsystems:
 :link: mobile_base/index
 :link-type: doc
 
-**Omnidirectional Mobility, Power & Navigation**
-
-4-wheel independent Mecanum chassis, spring-loaded dead-wheel odometry pods, optical flow, power distribution PCB, FreeRTOS motor control, and Nav2/SLAM.
-
-{bdg-info}`Mechanical` {bdg-info}`STM32 FreeRTOS` {bdg-info}`Nav2 & SLAM`
+4-wheel independent Mecanum chassis, spring-loaded dead-wheel odometry pods, optical flow sensor, 24 V power distribution PCB, FreeRTOS motor firmware, and Nav2/SLAM navigation.
 :::
 
 :::{grid-item-card} Manipulator
 :link: manipulator/index
 :link-type: doc
 
-**5-DOF Articulated Arm & End-Effector**
-
-Custom 20:1 cycloidal gearboxes, carbon fiber composite links, 0 W solenoid braking, distributed joint controller PCBs, conformal gripper, and MoveIt 2.
-
-{bdg-info}`5-DOF Arm` {bdg-info}`Cycloidal 20:1` {bdg-info}`MoveIt 2`
+5-DOF articulated arm kinematics and dynamics, 20:1 cycloidal gearboxes, carbon-fiber composite links, solenoid joint braking, distributed joint PCBs, parallel gripper, MoveIt 2, and AgileX Piper workbench arm.
 :::
 
 :::{grid-item-card} Perception
 :link: perception/index
 :link-type: doc
 
-**3D Vision & 6-DOF Pose Estimation**
-
-RGB-D point cloud processing, YOLO oriented bounding box (OBB) tracking, RANSAC plane filtering, and multi-frame averaged grasp/place estimation.
-
-{bdg-info}`YOLOv8 OBB` {bdg-info}`PCL` {bdg-info}`RGB-D`
+Real-time RGB-D point cloud pipeline fusing YOLOv8 oriented bounding box tracking with PCL RANSAC plane removal, Euclidean clustering, and multi-frame averaged 6-DOF grasp/place poses.
 :::
 
 :::{grid-item-card} Autonomy
 :link: autonomy/index
 :link-type: doc
 
-**Mission Planning & Order Execution**
-
-Referee box communication, Unified Planning (`pyperplan` / `fast-downward`) for produce and recycle orders, station management, and execution coordination.
-
-{bdg-info}`Unified Planning` {bdg-info}`PDDL` {bdg-info}`SML RefBox`
+Referee box integration, Unified Planning (`pyperplan` / `fast-downward`) task synthesis for produce and recycle orders, station sequencing, and warehouse execution.
 :::
 
 ::::
@@ -83,28 +55,28 @@ Referee box communication, Unified Planning (`pyperplan` / `fast-downward`) for 
 ## RoboCup Smart Manufacturing League (SML)
 
 ```{raw} html
-<div class="sml-showcase">
+<div class="sml-split">
   <div>
-    <h3 style="margin-top: 0;">About the 2026 Smart Manufacturing League</h3>
     <p>
-      Launched in 2026 under <strong>RoboCup Industrial</strong>, the <strong>Smart Manufacturing League (SML)</strong>
-      unifies the former <em>RoboCup@Work</em> and <em>RoboCup Logistics League (RCLL)</em> into a single smart-factory
-      benchmark combining intra-logistics, mobile manipulation, on-demand assembly (<em>Produce</em> orders), and disassembly (<em>Recycle</em> orders).
+      Introduced in 2026 under <strong>RoboCup Industrial</strong>, the <strong>Smart Manufacturing League (SML)</strong>
+      merges the former <em>RoboCup@Work</em> and <em>RoboCup Logistics League (RCLL)</em> into a unified smart-factory benchmark.
+      Robots autonomously manage warehouse inventory, handle parts across storage shelves and workbenches, and fulfill
+      <strong>Produce</strong> (assembly) and <strong>Recycle</strong> (disassembly) orders under the
+      <em>Embodied Autonomous Intelligence Workshop (EAI-WS)</em> transition-year framework.
     </p>
-    <p style="margin-bottom: 0.5rem;">
-      KARMA operates across storage shelves, assembly workbenches, and customer counters under the
-      <em>Embodied Autonomous Intelligence Workshop (EAI-WS)</em> transition-year competition framework.
-    </p>
-    <div class="sml-links">
-      <a class="sml-link-btn" href="https://github.com/robocup-sml/sml-embodied-autonomous-intelligence" target="_blank" rel="noopener">EAI-WS Competition Concept ↗</a>
-      <a class="sml-link-btn" href="https://github.com/robocup-sml/transition_year_rules" target="_blank" rel="noopener">SML 2026 Transition Rules ↗</a>
-      <a class="sml-link-btn" href="https://github.com/robocup-sml/sml_messages" target="_blank" rel="noopener">SML ROS 2 Messages ↗</a>
-      <a class="sml-link-btn" href="https://www.robocup.org/leagues/36" target="_blank" rel="noopener">RoboCup SML Portal ↗</a>
-    </div>
+    <ul>
+      <li><a href="https://github.com/robocup-sml/sml-embodied-autonomous-intelligence" target="_blank" rel="noopener">Official EAI-WS Competition Concept (GitHub)</a></li>
+      <li><a href="https://github.com/robocup-sml/transition_year_rules" target="_blank" rel="noopener">SML 2026 Transition Year Rules (GitHub)</a></li>
+      <li><a href="https://github.com/robocup-sml/sml_messages" target="_blank" rel="noopener">SML ROS 2 Message Definitions (sml_messages)</a></li>
+      <li><a href="https://www.robocup.org/leagues/36" target="_blank" rel="noopener">RoboCup Federation — Smart Manufacturing League</a></li>
+    </ul>
   </div>
-  <div class="sml-showcase-media">
-    <img src="_static/sml_overview.png" alt="RoboCup SML Embodied Autonomous Intelligence Workshop smart factory overview" />
-  </div>
+  <figure class="karma-figure-frame">
+    <img src="_static/sml_arena.png" alt="RoboCup Industrial smart manufacturing competition arena with mobile robots and workstations" />
+    <figcaption class="karma-figure-caption">
+      RoboCup Industrial competition arena with autonomous mobile robots operating across factory workstations.
+    </figcaption>
+  </figure>
 </div>
 ```
 

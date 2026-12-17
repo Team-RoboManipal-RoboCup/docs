@@ -29,8 +29,6 @@ Real-time RGB-D point cloud segmentation and 6-DOF brick pose estimation for aut
 **YOLO OBB + Point Cloud Pipeline**
 
 Full breakdown of `inference_node`, `pcl_geometry_node`, `perception_server`, RANSAC plane removal, Euclidean clustering, hybrid orientation estimation, and multi-frame averaging.
-
-{bdg-primary}`YOLOv8 OBB` {bdg-primary}`PCL` {bdg-secondary}`ROS 2 Services`
 :::
 
 :::{grid-item-card} Pipeline Operating Modes
